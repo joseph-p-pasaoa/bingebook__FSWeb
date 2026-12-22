@@ -11,7 +11,20 @@ const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const cors = require('cors');
+const helmet = require('helmet');
 
+app.use(helmet({
+  // the client runs on another local port and loads avatars from this server
+  crossOriginResourcePolicy: { policy: 'same-site' },
+  contentSecurityPolicy: {
+    directives: {
+      // show posters come from outside sites
+      'img-src': ["'self'", 'data:', 'http://localhost:11211', 'https:'],
+      // stored avatar URLs are plain http on localhost
+      'upgrade-insecure-requests': null
+    }
+  }
+}));
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
