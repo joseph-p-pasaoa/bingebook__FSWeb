@@ -21,30 +21,37 @@
 + **IA:** [Wynter Reid -- ( @wynterreid )](https://github.com/wynterreid)
 + **Program Manager:** [Dessa Shepherd](https://www.linkedin.com/in/dessa-shepherd-7a55b374/)
 
+## Project History
+I built Bingebook in 2020. In 2026 I moved the client from Create React App to Vite, upgraded to React 19, Express 5 and Node 24, moved the OMDb key out of the code, removed an unfinished loading screen that stopped the build, and added tests and CI. The design and features are otherwise the originals.
+
+The original code is at the [`original-2020`](https://github.com/joseph-p-pasaoa/bingebook__FSWeb/tree/original-2020) tag.
+
 ## Technologies Implemented
-+ PostgreSQL 12.1
-+ Express.js 4.16.1
-+ React 16.12.0
-+ React/Redux 7.1.3
-+ Redux 4.0.5
-+ React Router Web 5.1.2
-+ Pg-promise 10.3.2
-+ Axios 0.19.2
-+ Node.js 13.8.0
-+ JavaScript 2019 / ECMAScript 10
++ PostgreSQL
++ Express.js 5
++ React 19
++ React/Redux 9
++ Redux 5
++ React Router Web 5
++ Pg-promise 12
++ Axios 1
++ Node.js 24
++ Vite and Vitest
++ JavaScript
 + HTML5
 + CSS3
 + Git / Github
 
 ## Setup
-+ To run this project, instantiate and seed the database with PostgreSQL:
++ Use PostgreSQL, Node 24 or later and npm
++ Create and seed the database:
   ```
-  $ cd server/db
-  $ psql -f bingebook_db.sql
+  $ createdb bingebook_db
+  $ psql -d bingebook_db -f server/db/bingebook_db.sql
   ```
-+ Obtain api key from [Omdb API](http://www.omdbapi.com/apikey.aspx) and paste it into the keyholder file, then install the server locally using npm:
++ Get a key from the [OMDb API](https://www.omdbapi.com/apikey.aspx) and click the activation link in their email. Copy `server/.env.example` to `server/.env` and add the key there. Git ignores `.env`.
++ Install and start the server:
   ```
-  $ // using your editor of choice, paste api key into pasteApiKeyHere.js and save
   $ cd server
   $ npm install
   $ npm start
@@ -56,6 +63,9 @@
   $ npm start
   ```
 + The site app will be found at: http://localhost:11222/
++ Run `npm test` in `client` or `server` (the server tests need the database; they fake OMDb)
+
+There is no user sign-in yet, so treat this as a local demo.
 
 ## Resources Used
   - [OMDb API: The Open Movie Database](http://www.omdbapi.com/)
