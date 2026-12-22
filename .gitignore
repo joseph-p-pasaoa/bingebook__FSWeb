@@ -5,3 +5,4 @@ client/build/
 # local secrets; the example file holds no values
 .env
 !.env.example
+pasteApiKeyHere.js
