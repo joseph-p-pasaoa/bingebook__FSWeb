@@ -11,21 +11,23 @@ const axios = require('axios');
 
 const handleError = require('../helpers/handleError');
 const processInput = require('../helpers/processInput');
-const apiKey = process.env.NODE_ENV === 'production'
-  ? process.env.API_OMDB_KEY
-  : require('../../pasteApiKeyHere') || require('../helpers/secret')
-;
+
+// set API_OMDB_KEY in server/.env for local use, or in the host's settings
+const askOmdb = (params) => {
+  const apikey = process.env.API_OMDB_KEY;
+  if (!apikey) {
+    throw new Error("503__error: the OMDb API key is not set on the server");
+  }
+  return axios.get('http://www.omdbapi.com/', { params: { apikey, ...params } });
+}
 
 
 /* MIDDLEWARE */
 const getApiSearch = async (req, res, next) => {
-  const queries = processInput(req.query.terms, "hardVarchar60", "search query");
-  const baseUrl = `http://www.omdbapi.com/?apikey=${apiKey}&s=`;
-  const url = baseUrl + queries;
-
   let results = null;
   try {
-    response = await axios.get(url);
+    const terms = processInput(req.query.terms, "hardVarchar60", "search query");
+    const response = await askOmdb({ s: terms });
     if (response.data.Response && response.data.Response === "False") {
       results = [];
     } else {
@@ -44,12 +46,9 @@ const getApiSearch = async (req, res, next) => {
 
 // get full data on one specific show
 const getApiShow = async (req, res, next) => {
-  const imdbId = processInput(req.params.imdbid, "imdbId", "imdb id");
-  const baseUrl = `http://www.omdbapi.com/?apikey=${apiKey}&i=`;
-  const url = baseUrl + imdbId;
-
   try {
-    const response = await axios.get(url);
+    const imdbId = processInput(req.params.imdbid, "imdbId", "imdb id");
+    const response = await askOmdb({ i: imdbId });
     res.status(200);
     res.json({
         status: "success",
