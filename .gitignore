@@ -1,0 +1,7 @@
+node_modules/
+client/build/
+.DS_Store
+
+# local secrets; the example file holds no values
+.env
+!.env.example
