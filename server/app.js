@@ -15,6 +15,10 @@ const cors = require('cors');
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+app.use((req, res, next) => {
+  req.body ??= {}; // Express 5 leaves it unset on requests without a body
+  next();
+});
 app.use(cookieParser());
 app.use(cors());
 
@@ -44,7 +48,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 app.use(express.static(path.join(__dirname, 'public')));
 if (process.env.NODE_ENV === 'production') {
-  app.use('*', (req, res) => {
+  app.use((req, res) => {
       res.sendFile(path.resolve(__dirname, '../client/build/index.html'));
   });
 }
@@ -52,7 +56,7 @@ if (process.env.NODE_ENV === 'production') {
 
 /* ERROR HANDLING */
     // no-route catch
-app.use("*", (req, res) => {
+app.use((req, res) => {
     res.status(404).send(
       'error: no such route found on the Bingebook server. Try again after fixing your route.'
     );
