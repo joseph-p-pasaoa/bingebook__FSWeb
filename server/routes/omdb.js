@@ -18,7 +18,7 @@ const askOmdb = (params) => {
   if (!apikey) {
     throw new Error("503__error: the OMDb API key is not set on the server");
   }
-  return axios.get('http://www.omdbapi.com/', { params: { apikey, ...params } });
+  return axios.get('https://www.omdbapi.com/', { params: { apikey, ...params } });
 }
 
 
