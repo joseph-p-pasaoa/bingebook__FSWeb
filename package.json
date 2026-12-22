@@ -5,13 +5,13 @@
     "main": "server/app.js",
     "scripts": {
         "start": "node ./server/bin/www",
-        "heroku-postbuild": "cd server && npm install && cd ../client && npm install && npm run build",
+        "heroku-postbuild": "cd server && npm install && cd ../client && npm install --include=dev && npm run build",
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "keywords": [],
     "author": "Joseph P. Pasaoa",
     "license": "ISC",
     "engines": {
-        "node": "12.5.0"
+        "node": ">=24"
     }
 }

@@ -2,9 +2,12 @@
   "name": "bingebook--back-end",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "start": "node ./bin/www",
-    "start_dev": "nodemon ./bin/www"
+    "start_dev": "node --watch ./bin/www"
   },
   "author": "Joseph P. Pasaoa",
   "dependencies": {
