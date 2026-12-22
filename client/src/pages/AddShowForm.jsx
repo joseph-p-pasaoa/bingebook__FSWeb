@@ -52,7 +52,7 @@ const AddShowForm = ({cId, match}) => {
       setErrorMsg("Missing search. Please enter something valid to search for.");
     } else {
       refBtnSearch.current.blur();
-      getSearchResults(searchTxt);
+      showSearchResults(searchTxt);
     }
   }
 
@@ -100,8 +100,19 @@ const AddShowForm = ({cId, match}) => {
 
 
   /* HELPERS */
+  const showSearchResults = async (search) => {
+    try {
+      await getSearchResults(search);
+    } catch (err) {
+      console.log("search failed: ", err);
+      setResults([]);
+      setErrorMsg("Search failed. Please try again later.");
+    }
+  }
+
   const getSearchResults = async (search) => {
     const results = await getApiSearch(search);
+    if (!results) throw new Error("no response from the search");
     setErrorMsg("");
     // stop here if no results
     if (results.length === 0) {
