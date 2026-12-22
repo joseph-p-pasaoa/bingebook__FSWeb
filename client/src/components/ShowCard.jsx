@@ -9,7 +9,7 @@ import React from 'react';
 import { withRouter, Link, useRouteMatch } from 'react-router-dom';
 
 import './ShowCard.css';
-const placeholder = require('../assets/images/placeholder-show.svg');
+import placeholder from '../assets/images/placeholder-show.svg';
 
 
 /* MAIN */

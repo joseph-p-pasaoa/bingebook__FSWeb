@@ -4,10 +4,7 @@ URL Reference Helper | Bingebook (a full-stack binge-facilitating app)
 */
 
 
-const hostname = process.env.NODE_ENV === 'production'
+export const hostname = import.meta.env.PROD
   ? ""
   : "http://localhost:11211"
 ;
-
-
-module.exports = { hostname };
