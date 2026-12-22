@@ -17,11 +17,10 @@ const handleError = (err, req, res, next) => {
   // if "__" wasn't found, error was not thrown from a customized instance
   if (msg === code) {
     res.status(500);
-    msg = `(back) error: ${msg}`;
-    console.log(msg);
+    console.log(`(back) error: ${msg}`); // details stay in the server log
     res.json({
         status: "fail",
-        message: msg,
+        message: "(back) error: something went wrong",
         payload: null
     });
   } else {
