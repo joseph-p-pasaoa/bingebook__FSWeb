@@ -156,7 +156,7 @@ const updateUserShow = async ({ userId, showId, watchStatus, isTop3 }) => {
   } catch (err) {
     if (err.message === "No data returned from the query.") {
       throw new Error(
-        `404__error: user.${bodyObj.userId} - show.${bodyObj.showId
+        `404__error: user.${userId} - show.${showId
           } relationship not found. Please check ids and try again`
       );
     }
