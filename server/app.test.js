@@ -73,6 +73,16 @@ describe('database routes', () => {
   it('answers 404 for an unknown route', async () => {
     assert.equal((await request('/nope')).status, 404);
   });
+
+  it('sends security headers that still allow avatars and posters', async () => {
+    const response = await fetch(`${baseUrl}/nope`);
+    const policy = response.headers.get('content-security-policy');
+
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-site');
+    assert.match(policy, /img-src 'self' data: http:\/\/localhost:11211 https:/);
+    assert.doesNotMatch(policy, /upgrade-insecure-requests/);
+  });
 });
 
 describe('OMDb routes', () => {
